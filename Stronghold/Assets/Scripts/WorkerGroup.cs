@@ -55,6 +55,7 @@ public class WorkerGroup : MonoBehaviour
 
                 Select();
                 isDragging = true;
+                SetWorkersFollowingGroup(true);
 
                 dragOffset = transform.position - mouseWorld;
             }
@@ -74,6 +75,7 @@ public class WorkerGroup : MonoBehaviour
         {
             if (isDragging)
             {
+                SetWorkersFollowingGroup(false);
                 TryStartMining();
             }
             isDragging = false;
@@ -128,6 +130,21 @@ public class WorkerGroup : MonoBehaviour
             mine.StartMining(workers, goldWallet);
             currentMine = mine;
             return;
+        }
+    }
+
+    private void SetWorkersFollowingGroup(bool shouldFollow)
+    {
+        foreach (Worker worker in workers)
+        {
+            if (shouldFollow)
+            {
+                worker.FollowGroup();
+            }
+            else
+            {
+                worker.StopFollowingGroup();
+            }
         }
     }
 }

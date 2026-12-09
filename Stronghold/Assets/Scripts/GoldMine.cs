@@ -14,6 +14,7 @@ public class GoldMine : MonoBehaviour
 
     private float miningTimer;
     private bool isBeingMined;
+    private bool workersHaveArrived;
 
     public void StartMining(Worker[] workers, GoldWallet goldWallet)
     {
@@ -34,7 +35,7 @@ public class GoldMine : MonoBehaviour
             assignedWorkers[i].SetMiningPosition(transform.position + offset);
         }
 
-        Debug.Log($"Started mining with {assignedWorkers.Length} workers.");
+        Debug.Log($"Workers are moving to mine with {assignedWorkers.Length} workers.");
     }
 
     private void Update()
@@ -42,6 +43,20 @@ public class GoldMine : MonoBehaviour
         if (!isBeingMined)
         {
             return;
+        }
+
+        if (!workersHaveArrived)
+        {
+            foreach (Worker worker in assignedWorkers)
+            {
+                if (!worker.HasReachedMiningPosition())
+                {
+                    return;
+                }
+            }
+
+            workersHaveArrived = true;
+            Debug.Log($"Started mining with {assignedWorkers.Length} workers.");
         }
 
         miningTimer += Time.deltaTime;
@@ -88,11 +103,16 @@ public class GoldMine : MonoBehaviour
         }
 
         isBeingMined = false;
+        workersHaveArrived = false;
+        miningTimer = 0f;
 
         foreach (Worker worker in assignedWorkers)
         {
             worker.ResumeWandering();
         }
+
+        assignedWorkers = null;
+        wallet = null;
     }
 
     public void Initialize(int reserve, GoldMineSpawner mineSpawner)

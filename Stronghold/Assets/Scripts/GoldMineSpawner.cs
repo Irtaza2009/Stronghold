@@ -47,7 +47,7 @@ public class GoldMineSpawner : MonoBehaviour
 
         GoldMine goldMine = mine.GetComponent<GoldMine>();
 
-        int reserve = Random.Range(minGoldReserve, maxGoldReserve + 1);
+        int reserve = Random.Range(Mathf.CeilToInt(minGoldReserve/5), Mathf.FloorToInt(maxGoldReserve/5) + 1) * 5;
         goldMine.Initialize(reserve, this);
 
         activeMines++;

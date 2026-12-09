@@ -10,6 +10,8 @@ public class Worker : MonoBehaviour
     private Transform group;
     private Vector3 targetPosition;
     private bool isMining;
+    private bool isFollowingGroup;
+    private Vector3 groupOffset;
 
     public void Initialize(Transform groupTransform)
     {
@@ -24,22 +26,55 @@ public class Worker : MonoBehaviour
             return;
         }
 
+        if (isFollowingGroup)
+        {
+            targetPosition = group.position + groupOffset;
+        }
+
         transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveSpeed * Time.deltaTime);
 
         if (Vector3.Distance(transform.position, targetPosition) <= arrivalDistance)
         {
-            PickNewTarget();
+            if (!isMining && !isFollowingGroup)
+            {
+                PickNewTarget();
+            }
         }
+    }
+
+    public void FollowGroup()
+    {
+        isMining = false;
+        isFollowingGroup = true;
+        groupOffset = transform.position - group.position;
+    }
+
+    public void StopFollowingGroup()
+    {
+        if (!isFollowingGroup)
+        {
+            return;
+        }
+
+        isFollowingGroup = false;
+        PickNewTarget();
     }
 
     public void SetMiningPosition(Vector3 position)
     {
+        isFollowingGroup = false;
         isMining = true;
         targetPosition = position;
     }
 
+    public bool HasReachedMiningPosition()
+    {
+        return isMining && Vector3.Distance(transform.position, targetPosition) <= arrivalDistance;
+    }
+
     public void ResumeWandering()
     {
+        isFollowingGroup = false;
         isMining = false;
         PickNewTarget();
     }
