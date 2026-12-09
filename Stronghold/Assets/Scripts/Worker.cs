@@ -9,6 +9,7 @@ public class Worker : MonoBehaviour
 
     private Transform group;
     private Vector3 targetPosition;
+    private bool isMining;
 
     public void Initialize(Transform groupTransform)
     {
@@ -29,6 +30,18 @@ public class Worker : MonoBehaviour
         {
             PickNewTarget();
         }
+    }
+
+    public void SetMiningPosition(Vector3 position)
+    {
+        isMining = true;
+        targetPosition = position;
+    }
+
+    public void ResumeWandering()
+    {
+        isMining = false;
+        PickNewTarget();
     }
 
     private void PickNewTarget()

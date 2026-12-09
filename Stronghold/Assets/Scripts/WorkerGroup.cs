@@ -9,6 +9,9 @@ public class WorkerGroup : MonoBehaviour
     [SerializeField] private float selectionRadius = 1.2f;
     [SerializeField] private LineRenderer selectionCircle;
 
+    [SerializeField] private GoldWallet goldWallet;
+
+    private GoldMine currentMine;
     private Worker[] workers;
     private Camera mainCamera;
 
@@ -44,6 +47,12 @@ public class WorkerGroup : MonoBehaviour
             
             if (Vector2.Distance(mouseWorld, transform.position) <= selectionRadius)
             {
+                if (currentMine != null)
+                {
+                    currentMine.StopMining();
+                    currentMine = null;
+                }
+
                 Select();
                 isDragging = true;
 
@@ -63,6 +72,10 @@ public class WorkerGroup : MonoBehaviour
         
         if (Input.GetMouseButtonUp(0))
         {
+            if (isDragging)
+            {
+                TryStartMining();
+            }
             isDragging = false;
         }
         
@@ -97,6 +110,24 @@ public class WorkerGroup : MonoBehaviour
             float angle = i * Mathf.PI * 2f / 64f;
             Vector3 point = new Vector3(Mathf.Cos(angle) * selectionRadius, Mathf.Sin(angle) * selectionRadius, 0f);
             selectionCircle.SetPosition(i, point);
+        }
+    }
+
+    private void TryStartMining()
+    {
+        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, selectionRadius);
+
+        foreach (Collider2D hit in hits)
+        {
+            GoldMine mine = hit.GetComponent<GoldMine>();
+            if (mine == null)
+            {
+                continue;
+            }
+
+            mine.StartMining(workers, goldWallet);
+            currentMine = mine;
+            return;
         }
     }
 }
