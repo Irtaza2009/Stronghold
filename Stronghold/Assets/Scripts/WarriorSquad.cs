@@ -12,6 +12,11 @@ public class WarriorSquad : MonoBehaviour
     [SerializeField] private int squadCost = 50;
     [SerializeField] private GoldWallet goldWallet;
 
+    [Header("Patrol Flags")]
+    [SerializeField] private GameObject flagPrefab;
+    [SerializeField] private float flagWidth = 1.2f;
+    [SerializeField] private float flagForwardDistance = 2.8f;
+
     private Camera mainCamera;
     private bool isPlacing;
 
@@ -74,9 +79,25 @@ public class WarriorSquad : MonoBehaviour
         mousePosition.z = 0f;
 
         SpawnSquad(mousePosition);
+        SpawnFlags(mousePosition);
         isPlacing = false;
 
         Debug.Log("Warrior squad placed!");
+    }
+
+    private void SpawnFlags(Vector3 squadPosition)
+    {
+        Vector3[] flagPositions =
+        {
+            squadPosition + new Vector3(-flagWidth, -flagForwardDistance, 0f),
+            squadPosition + new Vector3(flagWidth, -flagForwardDistance * 0.3f, 0f),
+            squadPosition + new Vector3(0f, flagForwardDistance, 0f),
+        };
+
+        foreach (Vector3 position in flagPositions)
+        {
+            Instantiate(flagPrefab, position, Quaternion.identity);
+        }
     }
 
     public void SpawnSquad(Vector3 position)
