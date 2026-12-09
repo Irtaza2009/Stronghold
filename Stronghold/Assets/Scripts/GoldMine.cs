@@ -7,6 +7,8 @@ public class GoldMine : MonoBehaviour
     [SerializeField] private int goldPerWorkerPerSecond = 1;
     [SerializeField] private float workerFormationRadius = 0.85f;
 
+    private GoldMineSpawner spawner;
+
     private Worker[] assignedWorkers;
     private GoldWallet wallet;
 
@@ -74,6 +76,7 @@ public class GoldMine : MonoBehaviour
             worker.ResumeWandering();
         }
 
+        spawner.MineDepleted();
         Destroy(gameObject);
     }
 
@@ -90,5 +93,11 @@ public class GoldMine : MonoBehaviour
         {
             worker.ResumeWandering();
         }
+    }
+
+    public void Initialize(int reserve, GoldMineSpawner mineSpawner)
+    {
+        goldReserve = reserve;
+        spawner = mineSpawner;
     }
 }
