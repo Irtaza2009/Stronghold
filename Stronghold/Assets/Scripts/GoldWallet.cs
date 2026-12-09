@@ -22,6 +22,18 @@ public class GoldWallet : MonoBehaviour
         Debug.Log($"Current gold: {CurrentGold}");
     }
 
+    public bool TrySpend(int amount)
+    {
+        if (CurrentGold < amount)
+        {
+            return false;
+        }
+
+        CurrentGold -= amount;
+        UpdateGoldText();
+        return true;
+    }
+
     private void UpdateGoldText()
     {
         if (goldText != null)
