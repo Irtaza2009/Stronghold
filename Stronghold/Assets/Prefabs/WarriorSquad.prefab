@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6765472382470639966}
   - component: {fileID: 7079818467812486761}
   - component: {fileID: 1395162227721295283}
+  - component: {fileID: 4229732155848446049}
   m_Layer: 0
   m_Name: Swordsman
   m_TagString: Untagged
@@ -127,6 +128,23 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.49999997
+--- !u!114 &4229732155848446049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1108001514736928548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3dfe61b3316eb740ba91a6eb786e500, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  moveSpeed: 1.5
+  turnSpeed: 540
+  arrivalDistance: 0.08
+  separationDistance: 0.45
+  separationStrength: 1.2
 --- !u!1 &1763103159393621136
 GameObject:
   m_ObjectHideFlags: 0
@@ -138,6 +156,7 @@ GameObject:
   - component: {fileID: 2555834068991577443}
   - component: {fileID: 9017194838308371406}
   - component: {fileID: 5002679788706784664}
+  - component: {fileID: 3086045342094257920}
   m_Layer: 0
   m_Name: Swordsman
   m_TagString: Untagged
@@ -254,6 +273,23 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.49999997
+--- !u!114 &3086045342094257920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763103159393621136}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3dfe61b3316eb740ba91a6eb786e500, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  moveSpeed: 1.5
+  turnSpeed: 540
+  arrivalDistance: 0.08
+  separationDistance: 0.45
+  separationStrength: 1.2
 --- !u!1 &2122198436665303066
 GameObject:
   m_ObjectHideFlags: 0
@@ -265,6 +301,7 @@ GameObject:
   - component: {fileID: 1089064152080817422}
   - component: {fileID: 256765866155345065}
   - component: {fileID: 308830089865087294}
+  - component: {fileID: 962084708944295671}
   m_Layer: 0
   m_Name: Swordsman
   m_TagString: Untagged
@@ -381,6 +418,23 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.49999997
+--- !u!114 &962084708944295671
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2122198436665303066}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3dfe61b3316eb740ba91a6eb786e500, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  moveSpeed: 1.5
+  turnSpeed: 540
+  arrivalDistance: 0.08
+  separationDistance: 0.45
+  separationStrength: 1.2
 --- !u!1 &2291234725643753027
 GameObject:
   m_ObjectHideFlags: 0
@@ -542,6 +596,7 @@ GameObject:
   - component: {fileID: 6872084812080701248}
   - component: {fileID: 9025742844795313713}
   - component: {fileID: 2998334771709076666}
+  - component: {fileID: 1511329393592009059}
   m_Layer: 0
   m_Name: Swordsman
   m_TagString: Untagged
@@ -658,6 +713,23 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.49999997
+--- !u!114 &1511329393592009059
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2718569050608511687}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3dfe61b3316eb740ba91a6eb786e500, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  moveSpeed: 1.5
+  turnSpeed: 540
+  arrivalDistance: 0.08
+  separationDistance: 0.45
+  separationStrength: 1.2
 --- !u!1 &3615562182475867146
 GameObject:
   m_ObjectHideFlags: 0
@@ -715,9 +787,11 @@ MonoBehaviour:
   - {fileID: 630294503745885424}
   - {fileID: 7354146612950224896}
   - {fileID: 3080865809707724572}
+  soldiersParent: {fileID: 909785231205610442}
   moveSpeed: 1.5
-  turnSpeed: 360
   arrivalDistance: 0.15
+  formationRadius: 0.65
+  formationChangeAmount: 0.2
 --- !u!1 &4179774467345108509
 GameObject:
   m_ObjectHideFlags: 0
@@ -879,6 +953,7 @@ GameObject:
   - component: {fileID: 1393804373981638997}
   - component: {fileID: 3408431452994378068}
   - component: {fileID: 2398381461250362206}
+  - component: {fileID: 5733495767251207907}
   m_Layer: 0
   m_Name: Swordsman
   m_TagString: Untagged
@@ -995,6 +1070,23 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.49999997
+--- !u!114 &5733495767251207907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4310568654565481415}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3dfe61b3316eb740ba91a6eb786e500, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  moveSpeed: 1.5
+  turnSpeed: 540
+  arrivalDistance: 0.08
+  separationDistance: 0.45
+  separationStrength: 1.2
 --- !u!1 &6030642988576301355
 GameObject:
   m_ObjectHideFlags: 0
@@ -1006,6 +1098,7 @@ GameObject:
   - component: {fileID: 17065859644214517}
   - component: {fileID: 5738769498821449618}
   - component: {fileID: 6109904922605766319}
+  - component: {fileID: 384560138737022779}
   m_Layer: 0
   m_Name: Swordsman
   m_TagString: Untagged
@@ -1122,6 +1215,23 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.49999997
+--- !u!114 &384560138737022779
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6030642988576301355}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3dfe61b3316eb740ba91a6eb786e500, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  moveSpeed: 1.5
+  turnSpeed: 540
+  arrivalDistance: 0.08
+  separationDistance: 0.45
+  separationStrength: 1.2
 --- !u!1 &9214020936792768783
 GameObject:
   m_ObjectHideFlags: 0

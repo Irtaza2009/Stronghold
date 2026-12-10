@@ -198,7 +198,7 @@ MonoBehaviour:
   workersParent: {fileID: 825518076}
   selectionRadius: 1
   selectionCircle: {fileID: 163578915}
-  goldWallet: {fileID: 2143417197}
+  goldWallet: {fileID: 401763984}
 --- !u!1 &163578913
 GameObject:
   m_ObjectHideFlags: 0
@@ -404,6 +404,52 @@ LineRenderer:
   m_UseWorldSpace: 0
   m_Loop: 1
   m_ApplyActiveColorSpace: 1
+--- !u!1 &401763983
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 401763985}
+  - component: {fileID: 401763984}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &401763984
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 401763983}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76e32022d3c6f674ba8abaf9b558894f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  startingGold: 100
+  goldText: {fileID: 1239097176}
+--- !u!4 &401763985
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 401763983}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &424375945
 GameObject:
   m_ObjectHideFlags: 0
@@ -1842,7 +1888,7 @@ GameObject:
   - component: {fileID: 1788407667}
   - component: {fileID: 1788407666}
   m_Layer: 0
-  m_Name: WarriorSquad
+  m_Name: WarriorSquadSpawner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1878,7 +1924,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   squadPrefab: {fileID: 3615562182475867146, guid: 7083f7b80c64e6d4da05ab3fef2e8717, type: 3}
   squadCost: 50
-  goldWallet: {fileID: 2143417197}
+  goldWallet: {fileID: 401763984}
 --- !u!4 &1788407668
 Transform:
   m_ObjectHideFlags: 0
@@ -2125,7 +2171,6 @@ GameObject:
   - component: {fileID: 2143417196}
   - component: {fileID: 2143417195}
   - component: {fileID: 2143417194}
-  - component: {fileID: 2143417197}
   m_Layer: 0
   m_Name: Castle
   m_TagString: Untagged
@@ -2252,20 +2297,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2143417197
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2143417193}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 76e32022d3c6f674ba8abaf9b558894f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  startingGold: 50
-  goldText: {fileID: 1239097176}
 --- !u!1001 &3457312457261539432
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2378,7 +2409,7 @@ PrefabInstance:
     - target: {fileID: 3272511295502652732, guid: 7083f7b80c64e6d4da05ab3fef2e8717, type: 3}
       propertyPath: goldWallet
       value: 
-      objectReference: {fileID: 2143417197}
+      objectReference: {fileID: 0}
     - target: {fileID: 3615562182475867146, guid: 7083f7b80c64e6d4da05ab3fef2e8717, type: 3}
       propertyPath: m_Name
       value: WarriorSquad
@@ -2526,10 +2557,11 @@ SceneRoots:
   - {fileID: 1152086487}
   - {fileID: 161190367}
   - {fileID: 825518076}
-  - {fileID: 2034986819}
   - {fileID: 1701211809}
   - {fileID: 931515645}
   - {fileID: 8597507045150107586}
   - {fileID: 3457312457261539432}
   - {fileID: 3572512591615503667}
+  - {fileID: 2034986819}
   - {fileID: 1788407668}
+  - {fileID: 401763985}
