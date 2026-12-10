@@ -119,58 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &104730123
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 104730125}
-  - component: {fileID: 104730124}
-  m_Layer: 0
-  m_Name: WarriorSquad
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &104730124
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 104730123}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 479eb73f8544bc141abfec43561808bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  swordsmanPrefab: {fileID: 9111298546781865987, guid: 2eb024b38cca2954aa4c02a7eabfc6fe, type: 3}
-  soldierCount: 6
-  spacing: 0.3
-  squadCost: 50
-  goldWallet: {fileID: 2143417197}
-  flagPrefab: {fileID: 6933107811518677920, guid: b897cdd22878caa4094d8168372fce81, type: 3}
-  flagWidth: 1.2
-  flagForwardDistance: 0.9
---- !u!4 &104730125
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 104730123}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &139502930
 GameObject:
   m_ObjectHideFlags: 0
@@ -539,7 +487,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 104730124}
+      - m_Target: {fileID: 1788407667}
         m_TargetAssemblyTypeName: WarriorSquad, Assembly-CSharp
         m_MethodName: BuyWarriors
         m_Mode: 1
@@ -1882,6 +1830,70 @@ MonoBehaviour:
   moveSpeed: 1.2
   wanderRadius: 0.8
   arrivalDistance: 0.08
+--- !u!1 &1788407665
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1788407668}
+  - component: {fileID: 1788407667}
+  - component: {fileID: 1788407666}
+  m_Layer: 0
+  m_Name: WarriorSquad
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1788407666
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1788407665}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24d925ecb2358204da80e917dc7e9227, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  flags: []
+  moveSpeed: 1.5
+  turnSpeed: 360
+  arrivalDistance: 0.15
+--- !u!114 &1788407667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1788407665}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 479eb73f8544bc141abfec43561808bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  squadPrefab: {fileID: 3615562182475867146, guid: 7083f7b80c64e6d4da05ab3fef2e8717, type: 3}
+  squadCost: 50
+  goldWallet: {fileID: 2143417197}
+--- !u!4 &1788407668
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1788407665}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1885896197
 GameObject:
   m_ObjectHideFlags: 0
@@ -2315,6 +2327,71 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b897cdd22878caa4094d8168372fce81, type: 3}
+--- !u!1001 &3572512591615503667
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 909785231205610442, guid: 7083f7b80c64e6d4da05ab3fef2e8717, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 909785231205610442, guid: 7083f7b80c64e6d4da05ab3fef2e8717, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 909785231205610442, guid: 7083f7b80c64e6d4da05ab3fef2e8717, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 909785231205610442, guid: 7083f7b80c64e6d4da05ab3fef2e8717, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 909785231205610442, guid: 7083f7b80c64e6d4da05ab3fef2e8717, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 909785231205610442, guid: 7083f7b80c64e6d4da05ab3fef2e8717, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 909785231205610442, guid: 7083f7b80c64e6d4da05ab3fef2e8717, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 909785231205610442, guid: 7083f7b80c64e6d4da05ab3fef2e8717, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 909785231205610442, guid: 7083f7b80c64e6d4da05ab3fef2e8717, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 909785231205610442, guid: 7083f7b80c64e6d4da05ab3fef2e8717, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3272511295502652732, guid: 7083f7b80c64e6d4da05ab3fef2e8717, type: 3}
+      propertyPath: goldWallet
+      value: 
+      objectReference: {fileID: 2143417197}
+    - target: {fileID: 3615562182475867146, guid: 7083f7b80c64e6d4da05ab3fef2e8717, type: 3}
+      propertyPath: m_Name
+      value: WarriorSquad
+      objectReference: {fileID: 0}
+    - target: {fileID: 3615562182475867146, guid: 7083f7b80c64e6d4da05ab3fef2e8717, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7083f7b80c64e6d4da05ab3fef2e8717, type: 3}
 --- !u!1001 &8459436183178857087
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2453,5 +2530,6 @@ SceneRoots:
   - {fileID: 1701211809}
   - {fileID: 931515645}
   - {fileID: 8597507045150107586}
-  - {fileID: 104730125}
   - {fileID: 3457312457261539432}
+  - {fileID: 3572512591615503667}
+  - {fileID: 1788407668}
