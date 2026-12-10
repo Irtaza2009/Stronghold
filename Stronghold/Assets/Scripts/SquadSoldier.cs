@@ -11,6 +11,10 @@ public class SquadSoldier : MonoBehaviour
     [SerializeField] private float separationDistance = 0.45f;
     [SerializeField] private float separationStrength = 1.2f;
 
+    [Header("Combat")]
+    [SerializeField] private int enemiesToKill = 3;
+    
+    private int enemiesKilled;
     private SquadSoldier[] squadmates;
     private Vector3 destination;
     private float personalMoveSpeed;
@@ -19,7 +23,6 @@ public class SquadSoldier : MonoBehaviour
     public void Initialize(SquadSoldier[] soldiers)
     {
         squadmates = soldiers;
-
         personalMoveSpeed = moveSpeed * Random.Range(0.9f, 1.1f);
     }
 
@@ -94,5 +97,15 @@ public class SquadSoldier : MonoBehaviour
         }
 
         return force;
+    }
+
+    public void RegisterKill()
+    {
+        enemiesKilled++;
+
+        if (enemiesKilled >= enemiesToKill)
+        {
+            Destroy(gameObject);
+        }
     }
 }

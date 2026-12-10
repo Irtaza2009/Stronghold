@@ -50,6 +50,39 @@ public class SquadPatrol : MonoBehaviour
 
     private void Update()
     {
+        if (soldiers == null)
+        {
+            return;
+        }
+
+        bool hasLivingSoldier = false;
+
+        foreach (SquadSoldier soldier in soldiers)
+        {
+            if (soldier != null)
+            {
+                hasLivingSoldier = true;
+                break;
+            }
+        }
+
+        if (!hasLivingSoldier)
+        {
+            if (flags != null)
+            {
+                foreach (Transform flag in flags)
+                {
+                    if (flag != null)
+                    {
+                        Destroy(flag.gameObject);
+                    }
+                }
+            }
+
+            Destroy(gameObject);
+            return;
+        }
+
         if (flags == null || flags.Length == 0)
             return;
 
