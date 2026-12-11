@@ -18,12 +18,19 @@ public class GoldMine : MonoBehaviour
 
     public void StartMining(Worker[] workers, GoldWallet goldWallet)
     {
-        if (isBeingMined || workers.Length == 0)
+        if (isBeingMined)
         {
             return;
         }
 
-        assignedWorkers = workers;
+        assignedWorkers = (Worker[])workers.Clone();
+        RemoveDestroyedWorkers();
+        if (assignedWorkers.Length == 0)
+        {
+            assignedWorkers = null;
+            return;
+        }
+
         wallet = goldWallet;
         isBeingMined = true;
 
@@ -42,6 +49,13 @@ public class GoldMine : MonoBehaviour
     {
         if (!isBeingMined)
         {
+            return;
+        }
+
+        RemoveDestroyedWorkers();
+        if (assignedWorkers.Length == 0)
+        {
+            StopMining();
             return;
         }
 
@@ -88,7 +102,10 @@ public class GoldMine : MonoBehaviour
 
         foreach (Worker worker in assignedWorkers)
         {
-            worker.ResumeWandering();
+            if (worker != null)
+            {
+                worker.ResumeWandering();
+            }
         }
 
         spawner.MineDepleted();
@@ -108,11 +125,33 @@ public class GoldMine : MonoBehaviour
 
         foreach (Worker worker in assignedWorkers)
         {
-            worker.ResumeWandering();
+            if (worker != null)
+            {
+                worker.ResumeWandering();
+            }
         }
 
         assignedWorkers = null;
         wallet = null;
+    }
+
+    private void RemoveDestroyedWorkers()
+    {
+        int activeWorkerCount = 0;
+
+        for (int i = 0; i < assignedWorkers.Length; i++)
+        {
+            if (assignedWorkers[i] != null)
+            {
+                assignedWorkers[activeWorkerCount] = assignedWorkers[i];
+                activeWorkerCount++;
+            }
+        }
+
+        if (activeWorkerCount != assignedWorkers.Length)
+        {
+            System.Array.Resize(ref assignedWorkers, activeWorkerCount);
+        }
     }
 
     public void Initialize(int reserve, GoldMineSpawner mineSpawner)

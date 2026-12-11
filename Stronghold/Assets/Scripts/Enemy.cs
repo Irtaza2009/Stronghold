@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class Enemy : MonoBehaviour
@@ -10,11 +9,19 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float moveSpeed = 1f;
     [SerializeField] private Transform castle;
 
+    [Header("Worker Combat")]
+    [SerializeField] private int minWorkersToKill = 2;
+    [SerializeField] private int maxWorkersToKill = 3;
+
     private float currentHealth;
+    private int workersToKill;
+    private int workersKilled;
 
     private void Awake()
     {
         currentHealth = maxHealth;
+
+        workersToKill = Random.Range(minWorkersToKill, maxWorkersToKill + 1);
 
         Rigidbody2D rb = GetComponent<Rigidbody2D>();
         rb.bodyType = RigidbodyType2D.Kinematic;
@@ -51,6 +58,19 @@ public class Enemy : MonoBehaviour
         {
             soldier.RegisterKill();
             Die();
+        }
+
+        Worker worker = col.GetComponent<Worker>();
+
+        if (worker != null)
+        {
+            worker.Die();
+            workersKilled++;
+
+            if (workersKilled >= workersToKill)
+            {
+                Die();
+            }
         }
     }
 

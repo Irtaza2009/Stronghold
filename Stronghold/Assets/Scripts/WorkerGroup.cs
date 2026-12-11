@@ -137,6 +137,11 @@ public class WorkerGroup : MonoBehaviour
     {
         foreach (Worker worker in workers)
         {
+            if (worker == null)
+            {
+                continue;
+            }
+
             if (shouldFollow)
             {
                 worker.FollowGroup();

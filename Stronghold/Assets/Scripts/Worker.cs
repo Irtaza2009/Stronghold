@@ -85,4 +85,9 @@ public class Worker : MonoBehaviour
 
         targetPosition = group.position + new Vector3(randomOffset.x, randomOffset.y, 0f); 
     }
+
+    public void Die()
+    {
+        Destroy(gameObject);
+    }
 }
