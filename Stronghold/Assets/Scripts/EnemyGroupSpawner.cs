@@ -14,40 +14,25 @@ public class EnemyGroupSpawner : MonoBehaviour
     [SerializeField] private int groupSize = 10;
 
     [Header("Spawning")]
-    [SerializeField] private float minSpawnInterval = 12f;
-    [SerializeField] private float maxSpawnInterval = 16f;
     [SerializeField] private float spawnDistance = 1.5f;
     [SerializeField] private float groupRadius = 0.55f;
 
     [Header("Battlefield")]
     [SerializeField] private Vector2 battlefieldHalfSize = new Vector2(8f, 4.5f);
     
-    private float spawnTimer = 0f;
     private readonly List<RoamingGroup> roamingGroups = new List<RoamingGroup>();
-
-    private void Start()
-    {
-        spawnTimer = Random.Range(minSpawnInterval, maxSpawnInterval);
-    }
 
     private void Update()
     {
         UpdateRoamingGroups();
-
-        spawnTimer -= Time.deltaTime;
-
-        if (spawnTimer <= 0f)
-        {
-            SpawnGroup();
-            spawnTimer = Random.Range(minSpawnInterval, maxSpawnInterval);
-        }
     }
 
-    private void SpawnGroup()
+    public void SpawnGroup(WaveManager waveManager)
     {
         Vector3 spawnCenter = GetRandomSpawnPosition();
         Enemy[] enemies = new Enemy[groupSize];
         bool isRoamingGroup = true;
+        int spawnedEnemyCount = 0;
 
         for (int i = 0; i < groupSize; i++)
         {
@@ -56,12 +41,21 @@ public class EnemyGroupSpawner : MonoBehaviour
             GameObject enemyObject = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
             Enemy enemy = enemyObject.GetComponent<Enemy>();
 
+            if (enemy == null)
+            {
+                Destroy(enemyObject);
+                continue;
+            }
+
             enemy.SetCastle(castle);
+            enemy.SetWaveManager(waveManager);
             enemies[i] = enemy;
+            waveManager.RegisterEnemySpawned();
             isRoamingGroup &= enemy.IsRoaming;
+            spawnedEnemyCount++;
         }
 
-        if (isRoamingGroup && enemies.Length > 0)
+        if (isRoamingGroup && spawnedEnemyCount > 0)
         {
             roamingGroups.Add(new RoamingGroup { enemies = enemies });
             SetGroupRoamTargets(enemies);
@@ -129,16 +123,16 @@ public class EnemyGroupSpawner : MonoBehaviour
         switch (side)
         {
             case 0: // top
-                y = battlefieldHalfSize.y;
+                y = battlefieldHalfSize.y + spawnDistance;
                 break;
             case 1: // bottom
-                y = -battlefieldHalfSize.y;
+                y = -battlefieldHalfSize.y - spawnDistance;
                 break;
             case 2: // right
-                x = battlefieldHalfSize.x;
+                x = battlefieldHalfSize.x + spawnDistance;
                 break;
             case 3: // left
-                x = -battlefieldHalfSize.x;
+                x = -battlefieldHalfSize.x - spawnDistance;
                 break;
         }
 

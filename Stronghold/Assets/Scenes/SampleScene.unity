@@ -414,6 +414,7 @@ GameObject:
   m_Component:
   - component: {fileID: 401763985}
   - component: {fileID: 401763984}
+  - component: {fileID: 401763986}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -450,6 +451,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &401763986
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 401763983}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a333a90dceb83e4b8ad52281ac1175a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  gruntSpawner: {fileID: 1538165691}
+  runnerSpawner: {fileID: 771567842}
+  raiderSpawner: {fileID: 2123012798}
+  groupSpawnDelay: 2
+  preparationTime: 8
 --- !u!1 &424375945
 GameObject:
   m_ObjectHideFlags: 0
@@ -974,8 +992,6 @@ MonoBehaviour:
   enemyPrefab: {fileID: 2283023834728979726, guid: 7f217678aaf9c1046a438001c5e1bb32, type: 3}
   castle: {fileID: 2143417196}
   groupSize: 3
-  minSpawnInterval: 18
-  maxSpawnInterval: 24
   spawnDistance: 1.5
   groupRadius: 1
   battlefieldHalfSize: {x: 9, y: 5}
@@ -1771,8 +1787,6 @@ MonoBehaviour:
   enemyPrefab: {fileID: 2283023834728979726, guid: 5adb0395fa266c348af7fd7a98b040c5, type: 3}
   castle: {fileID: 2143417196}
   groupSize: 10
-  minSpawnInterval: 12
-  maxSpawnInterval: 16
   spawnDistance: 1.5
   groupRadius: 0.8
   battlefieldHalfSize: {x: 9, y: 5}
@@ -2533,8 +2547,6 @@ MonoBehaviour:
   enemyPrefab: {fileID: 2283023834728979726, guid: 2b963b8e47c5b7d4da65c07b21deffb0, type: 3}
   castle: {fileID: 2143417196}
   groupSize: 3
-  minSpawnInterval: 24
-  maxSpawnInterval: 34
   spawnDistance: 1.5
   groupRadius: 1
   battlefieldHalfSize: {x: 9, y: 5}

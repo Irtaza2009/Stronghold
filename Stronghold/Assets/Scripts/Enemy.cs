@@ -31,6 +31,9 @@ public class Enemy : MonoBehaviour
 
     private Vector3 roamTarget;
 
+    private WaveManager waveManager;
+    private bool isDead;
+
     public bool IsRoaming => movementType == MovementType.Roam;
 
     private void Awake()
@@ -45,6 +48,11 @@ public class Enemy : MonoBehaviour
         Rigidbody2D rb = GetComponent<Rigidbody2D>();
         rb.bodyType = RigidbodyType2D.Kinematic;
         rb.gravityScale = 0f;
+    }
+
+    public void SetWaveManager(WaveManager manager)
+    {
+        waveManager = manager;
     }
 
     public void SetRoamTarget(Vector3 target)
@@ -112,6 +120,9 @@ public class Enemy : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D col)
     {
+        if (isDead)
+            return;
+
         SquadSoldier soldier = col.GetComponent<SquadSoldier>();
 
         if (soldier != null)
@@ -137,6 +148,10 @@ public class Enemy : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
+        if (isDead)
+        {
+            return;
+        }
         currentHealth -= damage;
 
         if (currentHealth <= 0f)
@@ -145,6 +160,18 @@ public class Enemy : MonoBehaviour
 
     private void Die()
     {
+        if (isDead)
+        {
+            return;
+        }
+
+        isDead = true;
+
+        if (waveManager != null)
+        {
+            waveManager.EnemyDefeated();
+        }
+
         Destroy(gameObject);
     }
 }
