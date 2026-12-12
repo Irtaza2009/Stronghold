@@ -2,12 +2,24 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
+    public enum MovementType
+    {
+        MoveToCastle,
+        Roam
+    }
+
+    [Header("Movement Type")]
+    [SerializeField] private MovementType movementType;
+
     [Header("Health")]
     [SerializeField] private float maxHealth = 100f;
 
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 1f;
     [SerializeField] private Transform castle;
+
+    [Header("Roaming")]
+    [SerializeField] private float arrivalDistance = 0.2f;
 
     [Header("Worker Combat")]
     [SerializeField] private int minWorkersToKill = 2;
@@ -17,15 +29,34 @@ public class Enemy : MonoBehaviour
     private int workersToKill;
     private int workersKilled;
 
+    private Vector3 roamTarget;
+
+    public bool IsRoaming => movementType == MovementType.Roam;
+
     private void Awake()
     {
         currentHealth = maxHealth;
 
-        workersToKill = Random.Range(minWorkersToKill, maxWorkersToKill + 1);
+        workersToKill = Random.Range(
+            minWorkersToKill,
+            maxWorkersToKill + 1
+        );
 
         Rigidbody2D rb = GetComponent<Rigidbody2D>();
         rb.bodyType = RigidbodyType2D.Kinematic;
         rb.gravityScale = 0f;
+    }
+
+    public void SetRoamTarget(Vector3 target)
+    {
+        roamTarget = target;
+    }
+
+    public bool HasReachedRoamTarget()
+    {
+        Vector3 direction = roamTarget - transform.position;
+        direction.z = 0f;
+        return direction.magnitude <= arrivalDistance;
     }
 
     public void SetCastle(Transform target)
@@ -35,19 +66,48 @@ public class Enemy : MonoBehaviour
 
     private void Update()
     {
-        if (castle == null)
+        if (movementType == MovementType.MoveToCastle)
         {
-            return;
+            MoveTowardsCastle();
         }
+        else
+        {
+            Roam();
+        }
+    }
+
+    private void MoveTowardsCastle()
+    {
+        if (castle == null)
+            return;
 
         Vector3 direction = castle.position - transform.position;
         direction.z = 0f;
 
         if (direction.magnitude > 0.1f)
         {
-            transform.position += direction.normalized * moveSpeed * Time.deltaTime;
+            Move(direction);
+        }
+    }
+
+    private void Roam()
+    {
+        Vector3 direction = roamTarget - transform.position;
+        direction.z = 0f;
+
+        if (direction.magnitude <= arrivalDistance)
+        {
+            return;
         }
 
+        Move(direction);
+    }
+
+    private void Move(Vector3 direction)
+    {
+        transform.position += direction.normalized *
+                              moveSpeed *
+                              Time.deltaTime;
     }
 
     private void OnTriggerEnter2D(Collider2D col)
@@ -58,6 +118,7 @@ public class Enemy : MonoBehaviour
         {
             soldier.RegisterKill();
             Die();
+            return;
         }
 
         Worker worker = col.GetComponent<Worker>();
@@ -67,10 +128,10 @@ public class Enemy : MonoBehaviour
             worker.Die();
             workersKilled++;
 
+            Debug.Log($"Enemy killed {workersKilled}/{workersToKill} workers.");
+
             if (workersKilled >= workersToKill)
-            {
                 Die();
-            }
         }
     }
 
@@ -79,9 +140,7 @@ public class Enemy : MonoBehaviour
         currentHealth -= damage;
 
         if (currentHealth <= 0f)
-        {
             Die();
-        }
     }
 
     private void Die()

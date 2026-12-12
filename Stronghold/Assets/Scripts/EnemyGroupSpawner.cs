@@ -1,7 +1,13 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemyGroupSpawner : MonoBehaviour
 {
+    private sealed class RoamingGroup
+    {
+        public Enemy[] enemies;
+    }
+
     [Header("Enemy")]
     [SerializeField] private GameObject enemyPrefab;
     [SerializeField] private Transform castle;
@@ -17,15 +23,17 @@ public class EnemyGroupSpawner : MonoBehaviour
     [SerializeField] private Vector2 battlefieldHalfSize = new Vector2(8f, 4.5f);
     
     private float spawnTimer = 0f;
+    private readonly List<RoamingGroup> roamingGroups = new List<RoamingGroup>();
 
     private void Start()
     {
-        SpawnGroup();
         spawnTimer = Random.Range(minSpawnInterval, maxSpawnInterval);
     }
 
     private void Update()
     {
+        UpdateRoamingGroups();
+
         spawnTimer -= Time.deltaTime;
 
         if (spawnTimer <= 0f)
@@ -38,14 +46,76 @@ public class EnemyGroupSpawner : MonoBehaviour
     private void SpawnGroup()
     {
         Vector3 spawnCenter = GetRandomSpawnPosition();
+        Enemy[] enemies = new Enemy[groupSize];
+        bool isRoamingGroup = true;
 
         for (int i = 0; i < groupSize; i++)
         {
             Vector2 offset = Random.insideUnitCircle * groupRadius;
             Vector3 spawnPosition = spawnCenter + new Vector3(offset.x, offset.y, 0f);
             GameObject enemyObject = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
+            Enemy enemy = enemyObject.GetComponent<Enemy>();
 
-            enemyObject.GetComponent<Enemy>().SetCastle(castle);
+            enemy.SetCastle(castle);
+            enemies[i] = enemy;
+            isRoamingGroup &= enemy.IsRoaming;
+        }
+
+        if (isRoamingGroup && enemies.Length > 0)
+        {
+            roamingGroups.Add(new RoamingGroup { enemies = enemies });
+            SetGroupRoamTargets(enemies);
+        }
+    }
+
+    private void UpdateRoamingGroups()
+    {
+        for (int i = roamingGroups.Count - 1; i >= 0; i--)
+        {
+            Enemy[] enemies = roamingGroups[i].enemies;
+            bool hasLivingEnemies = false;
+            bool allEnemiesHaveArrived = true;
+
+            foreach (Enemy enemy in enemies)
+            {
+                if (enemy == null)
+                {
+                    continue;
+                }
+
+                hasLivingEnemies = true;
+                if (!enemy.HasReachedRoamTarget())
+                {
+                    allEnemiesHaveArrived = false;
+                }
+            }
+
+            if (!hasLivingEnemies)
+            {
+                roamingGroups.RemoveAt(i);
+            }
+            else if (allEnemiesHaveArrived)
+            {
+                SetGroupRoamTargets(enemies);
+            }
+        }
+    }
+
+    private void SetGroupRoamTargets(Enemy[] enemies)
+    {
+        Vector3 groupTarget = new Vector3(
+            Random.Range(-battlefieldHalfSize.x, battlefieldHalfSize.x),
+            Random.Range(-battlefieldHalfSize.y, battlefieldHalfSize.y),
+            0f
+        );
+
+        foreach (Enemy enemy in enemies)
+        {
+            if (enemy != null)
+            {
+                Vector2 offset = Random.insideUnitCircle * groupRadius;
+                enemy.SetRoamTarget(groupTarget + new Vector3(offset.x, offset.y, 0f));
+            }
         }
     }
 
