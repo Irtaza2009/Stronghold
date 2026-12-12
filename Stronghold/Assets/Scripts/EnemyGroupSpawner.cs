@@ -8,7 +8,8 @@ public class EnemyGroupSpawner : MonoBehaviour
     [SerializeField] private int groupSize = 10;
 
     [Header("Spawning")]
-    [SerializeField] private float spawnInterval = 12f;
+    [SerializeField] private float minSpawnInterval = 12f;
+    [SerializeField] private float maxSpawnInterval = 16f;
     [SerializeField] private float spawnDistance = 1.5f;
     [SerializeField] private float groupRadius = 0.55f;
 
@@ -20,7 +21,7 @@ public class EnemyGroupSpawner : MonoBehaviour
     private void Start()
     {
         SpawnGroup();
-        spawnTimer = spawnInterval;
+        spawnTimer = Random.Range(minSpawnInterval, maxSpawnInterval);
     }
 
     private void Update()
@@ -30,7 +31,7 @@ public class EnemyGroupSpawner : MonoBehaviour
         if (spawnTimer <= 0f)
         {
             SpawnGroup();
-            spawnTimer = spawnInterval;
+            spawnTimer = Random.Range(minSpawnInterval, maxSpawnInterval);
         }
     }
 
