@@ -48,9 +48,8 @@ public class EnemyGroupSpawner : MonoBehaviour
             }
 
             enemy.SetCastle(castle);
-            enemy.SetWaveManager(waveManager);
+            enemy.SetWaveManager(waveManager, waveManager.RegisterEnemySpawned());
             enemies[i] = enemy;
-            waveManager.RegisterEnemySpawned();
             isRoamingGroup &= enemy.IsRoaming;
             spawnedEnemyCount++;
         }

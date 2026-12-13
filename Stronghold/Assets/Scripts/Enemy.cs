@@ -32,6 +32,7 @@ public class Enemy : MonoBehaviour
     private Vector3 roamTarget;
 
     private WaveManager waveManager;
+    private int waveNumber;
     private bool isDead;
 
     public bool IsRoaming => movementType == MovementType.Roam;
@@ -50,9 +51,10 @@ public class Enemy : MonoBehaviour
         rb.gravityScale = 0f;
     }
 
-    public void SetWaveManager(WaveManager manager)
+    public void SetWaveManager(WaveManager manager, int enemyWaveNumber)
     {
         waveManager = manager;
+        waveNumber = enemyWaveNumber;
     }
 
     public void SetRoamTarget(Vector3 target)
@@ -169,7 +171,7 @@ public class Enemy : MonoBehaviour
 
         if (waveManager != null)
         {
-            waveManager.EnemyDefeated();
+            waveManager.EnemyDefeated(waveNumber);
         }
 
         Destroy(gameObject);
