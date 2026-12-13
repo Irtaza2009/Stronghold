@@ -25,6 +25,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private int minWorkersToKill = 2;
     [SerializeField] private int maxWorkersToKill = 3;
 
+    private CastleHealth castleHealth;
     private float currentHealth;
     private int workersToKill;
     private int workersKilled;
@@ -72,6 +73,7 @@ public class Enemy : MonoBehaviour
     public void SetCastle(Transform target)
     {
         castle = target;
+        castleHealth = castle.GetComponent<CastleHealth>();
     }
 
     private void Update()
@@ -94,10 +96,17 @@ public class Enemy : MonoBehaviour
         Vector3 direction = castle.position - transform.position;
         direction.z = 0f;
 
-        if (direction.magnitude > 0.1f)
+        if (direction.magnitude <= 0.7f)
         {
-            Move(direction);
+            if (castleHealth != null)
+            {
+                castleHealth.TakeDamage(1);
+            }
+            Die();
+            return;
         }
+
+        Move(direction);
     }
 
     private void Roam()
@@ -108,6 +117,22 @@ public class Enemy : MonoBehaviour
         if (direction.magnitude <= arrivalDistance)
         {
             return;
+        }
+
+        if (castle != null)
+        {
+            Vector3 castleDirection = castle.position - transform.position;
+            castleDirection.z = 0f;
+
+            if (castleDirection.magnitude <= 0.7f)
+            {
+                if (castleHealth != null)
+                {
+                    castleHealth.TakeDamage(1);
+                }
+                Die();
+                return;
+            }
         }
 
         Move(direction);
