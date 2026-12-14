@@ -20,6 +20,11 @@ public class WorkerGroup : MonoBehaviour
 
     private Vector3 dragOffset;
 
+    public void Initialize(GoldWallet  wallet)
+    {
+        goldWallet = wallet;
+    }
+
     private void Start()
     {
         mainCamera = Camera.main;
@@ -32,11 +37,31 @@ public class WorkerGroup : MonoBehaviour
 
         selectionCircle.enabled = false;
         DrawSelectionCircle();
+        TryStartMining();
     }
 
     private void Update()
     {
+        if (workers != null && !HasLivingWorkers())
+        {
+            Destroy(transform.root.gameObject);
+            return;
+        }
+
         HandleInput();
+    }
+
+    private bool HasLivingWorkers()
+    {
+        foreach (Worker worker in workers)
+        {
+            if (worker != null)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private void HandleInput()
